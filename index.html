@@ -1,0 +1,571 @@
+<!doctype html>
+<html lang="pt-BR">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Verdade ou Mito: Saúde Sexual - O Desafio</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bangers&family=Open+Sans:wght@400;700&display=swap" rel="stylesheet">
+  <style>
+        :root {
+            --color-primary: #667eea; /* Azul/Roxo */
+            --color-secondary: #764ba2; /* Roxo Escuro */
+            --color-success: #4CAF50; /* Verde */
+            --color-danger: #f44336; /* Vermelho */
+            --color-background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --color-text: #333;
+        }
+
+        body {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Open Sans', sans-serif;
+            background: var(--color-background);
+            min-height: 100vh;
+            color: var(--color-text);
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        .screen {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            text-align: center;
+        }
+
+        .hidden {
+            display: none !important;
+        }
+
+        /* Start Screen */
+        .intro-message {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            margin: 20px;
+        }
+
+        .video-container {
+            max-width: 100%;
+            margin: 0 auto 20px;
+            overflow: hidden;
+            border-radius: 10px;
+        }
+
+        #intro-video {
+            width: 100%;
+            height: auto;
+            display: block;
+        }
+        
+        .intro-image-girl {
+            width: 150px; 
+            height: auto; 
+            border-radius: 10px;
+            margin-bottom: 20px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            font-family: 'Bangers', cursive;
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin: 20px 0;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .intro-message p {
+            font-size: 1.1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+            color: #555;
+        }
+
+        /* Game Screen */
+        .header-game {
+            display: flex;
+            justify-content: space-between;
+            width: 100%;
+            max-width: 800px;
+            margin-bottom: 30px;
+            padding: 0 20px;
+        }
+
+        .score-display, .counter-display {
+            background: rgba(255, 255, 255, 0.9);
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: bold;
+            color: var(--color-secondary);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .question-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 700px;
+            margin-bottom: 30px;
+        }
+
+        .question-box h2 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+            line-height: 1.4;
+        }
+
+        .theme-tag {
+            background: var(--color-primary);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        .question-img {
+            width: 100%;
+            max-width: 300px;
+            height: auto;
+            object-fit: contain;
+            border-radius: 15px;
+            margin: 20px 0;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Buttons */
+        .btn {
+            background: linear-gradient(45deg, var(--color-primary), var(--color-secondary));
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            border-radius: 25px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            margin: 10px;
+            text-transform: uppercase;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .btn:active {
+            transform: translateY(0);
+        }
+
+        .button-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 30px;
+        }
+
+        .btn-choice {
+            min-width: 150px;
+            font-size: 1.2rem;
+        }
+
+        .btn-choice.correct {
+            background: linear-gradient(45deg, var(--color-success), #45a049);
+        }
+
+        .btn-choice.incorrect {
+            background: linear-gradient(45deg, var(--color-danger), #d32f2f);
+        }
+
+        /* Feedback */
+        .feedback-box {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 30px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            max-width: 600px;
+            margin-top: 20px;
+            border: 3px solid transparent;
+        }
+
+        .feedback-box.correct-style {
+            border-color: var(--color-success);
+        }
+
+        .feedback-box.wrong-style {
+            border-color: var(--color-danger);
+        }
+
+        .explanation {
+            font-style: italic;
+            color: #666;
+            line-height: 1.6;
+            margin-top: 15px;
+        }
+
+        /* Risk question indicator */
+        .risk-question {
+            border: 3px solid var(--color-danger);
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+        }
+
+        .risk-indicator {
+            background: var(--color-danger);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 15px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        /* End Screen */
+        .end-image-boy {
+            width: 150px;
+            height: auto;
+            border-radius: 50%;
+            margin-bottom: 30px;
+            object-fit: cover;
+            border: 4px solid var(--color-primary);
+        }
+
+        #end-screen h2 {
+            font-family: 'Bangers', cursive;
+            font-size: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+            margin-bottom: 20px;
+        }
+
+        #end-screen p {
+            font-size: 1.2rem;
+            color: white;
+            margin-bottom: 15px;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+    </style>
+ </head>
+ <body>
+  <main>
+   <div id="start-screen" class="screen">
+    <div class="intro-message">
+     <div class="video-container">
+      <video id="intro-video" width="100%" autoplay muted playsinline>
+       <source src="media/1000007081.mp4" type="video/mp4">
+       Seu navegador não suporta a tag de vídeo.
+      </video>
+     </div>
+     <img id="intro-image-girl" src="media/Gemini_Generated_Image_2oxeve2oxeve2oxe.jpg" alt="Agora você faz parte do meu time!" class="intro-image-girl">
+     <h1 id="quiz-title">Verdade ou Mito: Teste seu Conhecimento!</h1>
+     <p id="intro-text">Junte-se ao nosso time! Responda corretamente para acumular **moedas**. Errar as perguntas de **risco** aciona a **BOMBA** e reinicia o desafio!</p>
+     <button id="start-button" class="btn">Começar o Desafio</button>
+    </div>
+   </div>
+
+   <div id="game-screen" class="screen hidden">
+    <div class="header-game">
+        <span id="score" class="score-display">🪙 0 Moedas</span>
+        <span id="question-counter" class="counter-display">Questão: 1/34</span>
+    </div>
+    <div id="question-box" class="question-box">
+     <div id="risk-indicator" class="risk-indicator hidden">
+      ⚠️ PERGUNTA DE RISCO - CUIDADO COM A BOMBA! ⚠️
+     </div>
+     <h2 id="question-text"></h2>
+     <p id="theme-text" class="theme-tag"></p>
+     <img id="question-image" src="" alt="Imagem temática" class="question-img">
+    </div>
+    <div class="button-container">
+        <button class="btn btn-choice" data-answer="VERDADEIRO">VERDADEIRO</button>
+        <button class="btn btn-choice" data-answer="FALSO">FALSO</button>
+    </div>
+    <div id="feedback-box" class="feedback-box hidden">
+     <p id="feedback-text"></p>
+     <p id="explanation-text" class="explanation"></p>
+     <button id="next-button" class="btn btn-next">Próxima Pergunta</button>
+    </div>
+   </div>
+
+   <div id="end-screen" class="screen hidden">
+    <img id="end-image-boy" src="media/1000007043.png" alt="Parabéns!" class="end-image-boy">
+    <h2>FIM DE JOGO!</h2>
+    <p>Você completou o desafio com sucesso!</p>
+    <p id="final-score">Sua pontuação final foi: 0 Moedas</p>
+    <button id="restart-button" class="btn">Jogar Novamente</button>
+   </div>
+  </main>
+
+  <script>
+    // --- Elementos DOM ---
+    const startScreen = document.getElementById('start-screen');
+    const gameScreen = document.getElementById('game-screen');
+    const endScreen = document.getElementById('end-screen');
+    const startButton = document.getElementById('start-button');
+    const restartButton = document.getElementById('restart-button');
+    const questionText = document.getElementById('question-text');
+    const themeText = document.getElementById('theme-text');
+    const questionBox = document.getElementById('question-box');
+    const riskIndicator = document.getElementById('risk-indicator');
+    const questionImage = document.getElementById('question-image');
+    const choiceButtons = document.querySelectorAll('.btn-choice');
+    const feedbackBox = document.getElementById('feedback-box');
+    const feedbackText = document.getElementById('feedback-text');
+    const explanationText = document.getElementById('explanation-text');
+    const nextButton = document.getElementById('next-button');
+    const scoreDisplay = document.getElementById('score');
+    const questionCounter = document.getElementById('question-counter');
+    const finalScore = document.getElementById('final-score');
+    const introVideo = document.getElementById('intro-video');
+
+    // --- Configurações de Mídia ---
+    const MEDIA = {
+        QUESTION: "media/1000007040.png", // Dúvida
+        CORRECT: "media/1000007043.png",   // YES! (Menino)
+        WRONG: "media/1000007045.png",     // NO! (Menina)
+        IDEA: "media/1000007035.png",      // Ideia (Acerto sem ser risco)
+        END_SCREEN: "media/1000007044.png" // Good Job! (Tela Final)
+    };
+
+    // --- Banco de Perguntas (TODAS as 34 fornecidas) ---
+    // isRisk: true (Erro reinicia) | isRisk: false (Erro segue)
+    const allQuestions = [
+        // -------------------------------------------------------------------------------------
+        // PERGUNTAS DE RISCO: MITOS E ERROS DE USO (Errar reinicia) - PONTUAÇÃO: 20 MOEDAS
+        // -------------------------------------------------------------------------------------
+        { question: "Esquecer a pílula anticoncepcional num dia, mas tomá-la no dia seguinte, anula completamente o risco de gravidez.", answer: "FALSO", theme: "Risco/Contracepção", isRisk: true, explanation: "A eficácia é reduzida. Métodos adicionais devem ser usados. A proteção não é 100% garantida." },
+        { question: "É seguro usar dois preservativos ao mesmo tempo para maior proteção.", answer: "FALSO", theme: "Risco/Preservativo", isRisk: true, explanation: "Usar dois preservativos aumenta o atrito e a chance de ambos se rasgarem. Use sempre apenas um." },
+        { question: "A pílula do dia seguinte pode ser usada como método contraceptivo regular.", answer: "FALSO", theme: "Risco/Emergência", isRisk: true, explanation: "É só para emergências. O uso regular causa desequilíbrio hormonal e é menos eficaz que métodos diários." },
+        { question: "Toda IST apresenta sintomas visíveis.", answer: "FALSO", theme: "Risco/ISTs", isRisk: true, explanation: "Muitas ISTs (como Clamídia e HPV) são assintomáticas por longos períodos. Testes regulares e preservativo são cruciais." },
+        { question: "O preservativo protege contra toda IST.", answer: "FALSO", theme: "Risco/ISTs", isRisk: true, explanation: "Protege a maioria, mas ISTs como HPV e Herpes podem ser transmitidas por contato com áreas da pele não cobertas." },
+        { question: "Lubrificantes à base de óleo são seguros para usar com preservativos de látex.", answer: "FALSO", theme: "Risco/Preservativo", isRisk: true, explanation: "Lubrificantes à base de óleo danificam o látex, tornando o preservativo ineficaz e propenso a rasgar. Use à base de água ou silicone." },
+        { question: "O sexo anal é uma prática de baixo risco para a transmissão de IST em comparação com o sexo vaginal.", answer: "FALSO", theme: "Risco/Prevenção", isRisk: true, explanation: "É de alto risco devido à maior fragilidade do tecido anal. O uso correto do preservativo e lubrificante é essencial." },
+        { question: "A ducha vaginal após a relação sexual é um método eficaz para prevenir a gravidez e a IST.", answer: "FALSO", theme: "Risco/Mitos", isRisk: true, explanation: "Mito. A ducha desequilibra a flora vaginal e pode empurrar bactérias/vírus, aumentando o risco de infecções." },
+        { question: "Durante a menstruação não tem risco de engravidar.", answer: "FALSO", theme: "Risco/Reprodução", isRisk: true, explanation: "Mito. O risco é menor, mas espermatozoides podem sobreviver por dias. A gravidez ainda é uma possibilidade, especialmente com ciclos irregulares." },
+        { question: "IST é um problema de saúde apenas para pessoas sexualmente ativas com múltiplos parceiros.", answer: "FALSO", theme: "Risco/ISTs", isRisk: true, explanation: "Qualquer pessoa sexualmente ativa pode contrair uma IST. O risco está na prática desprotegida." },
+        { question: "É possível ter uma DST e não saber.", answer: "VERDADEIRO", theme: "Risco/DSTs", isRisk: true, explanation: "Sim, muitas DSTs podem ser assintomáticas por longos períodos. Exames regulares são essenciais para detecção precoce." },
+        { question: "Na pressa, rasgar a embalagem da camisinha com os dentes ou unhas não compromete a proteção.", answer: "FALSO", theme: "Risco/Uso Correto", isRisk: true, explanation: "Um microfuro invisível anula a proteção. Use os dedos para rasgar na borda serrilhada." },
+        { question: "Se começar a desenrolar a camisinha masculina pelo lado errado e tocar o pênis, basta virá-la para o lado certo e continuar o uso.", answer: "FALSO", theme: "Risco/Uso Correto", isRisk: true, explanation: "Jogue fora e pegue outra! Fluidos pré-ejaculatórios podem ter entrado em contato com a parte interna." },
+        { question: "O erro mais comum ao usar um preservativo masculino é não retirar o ar da ponta (reservatório) antes de desenrolar.", answer: "VERDADEIRO", theme: "Risco/Uso Correto", isRisk: true, explanation: "A bolha de ar na ponta pode causar o rompimento do preservativo. Aperte suavemente a ponta (reservatório) antes de colocar." },
+
+        // -------------------------------------------------------------------------------------
+        // PERGUNTAS NORMAIS: FATOS E INFORMAÇÕES (Errar não reinicia) - PONTUAÇÃO: 10 MOEDAS
+        // -------------------------------------------------------------------------------------
+        { question: "O calor e a fricção (como guardar na carteira) podem danificar o látex de um preservativo.", answer: "VERDADEIRO", theme: "Preservativo", isRisk: false, explanation: "Guarde em local fresco, seco e protegido (como um bolso da mochila) e verifique sempre o prazo de validade." },
+        { question: "Existem preservativos para tamanhos de pênis fora da média (maior ou menor).", answer: "VERDADEIRO", theme: "Preservativo", isRisk: false, explanation: "Sim! Existem com diâmetros diferentes para garantir conforto. A informação está na embalagem." },
+        { question: "Deve-se usar camisinha para fazer sexo oral.", answer: "VERDADEIRO", theme: "Prevenção", isRisk: false, explanation: "Sim, para evitar a transmissão de ISTs caso haja ferimento na boca. Existem preservativos com sabor." },
+        { question: "O lubrificante só serve para quem faz sexo anal.", answer: "FALSO", theme: "Sexualidade", isRisk: false, explanation: "Não! Lubrificação aumenta o prazer, facilita a penetração e diminui o atrito em qualquer prática sexual." },
+        { question: "O anel externo do preservativo feminino serve para mantê-lo no lugar fora da vagina (ou ânus).", answer: "VERDADEIRO", theme: "Preservativo Feminino", isRisk: false, explanation: "Ele mantém o preservativo cobrindo a área externa e é usado para guiar a inserção e remoção." },
+        { question: "A principal vantagem em usar preservativo feminino é dar à mulher autonomia e controle sobre a proteção durante o sexo.", answer: "VERDADEIRO", theme: "Preservativo Feminino", isRisk: false, explanation: "É um método que permite à mulher ter controle total sobre o momento da prevenção." },
+        { question: "A mulher pode inserir o preservativo feminino até 8 horas antes da relação sexual.", answer: "VERDADEIRO", theme: "Preservativo Feminino", isRisk: false, explanation: "Sim, isso aumenta a conveniência e espontaneidade da relação." },
+        { question: "Para introduzir a camisinha na vagina, deve-se apertar o anel interno e inseri-lo como um absorvente interno.", answer: "VERDADEIRO", theme: "Preservativo Feminino", isRisk: false, explanation: "Aperte o anel interno (o menor) e empurre. Depois, posicione o anel externo para cobrir a vulva." },
+        { question: "É possível conseguir camisinha feminina gratuitamente na UPA ou em farmácias.", answer: "FALSO", theme: "Preservativo Feminino", isRisk: false, explanation: "Mito. É gratuita em UPAs e postos de saúde, mas nas farmácias é preciso comprar." },
+        { question: "O diafragma, quando usado com gel espermicida, funciona como método contraceptivo de 'barreira'.", answer: "VERDADEIRO", theme: "Métodos de Barreira", isRisk: false, explanation: "O diafragma é um exemplo de método de barreira, mas depende do espermicida para ser seguro e eficaz." },
+        { question: "A função da pílula do dia seguinte é dificultar a movimentação do espermatozoide e inibir ou atrasar a ovulação.", answer: "VERDADEIRO", theme: "Contracepção de Emergência", isRisk: false, explanation: "Seu objetivo é impedir a fecundação por meio de alta dose hormonal." },
+        { question: "A pílula do dia seguinte tem efeito colateral, sendo os mais comuns dores nas mamas, diarreia, vômito e atrasos na menstruação.", answer: "VERDADEIRO", theme: "Contracepção de Emergência", isRisk: false, explanation: "Sim, devido à alta carga hormonal. Se ocorrer vômito logo após a ingestão, procure orientação médica." },
+        { question: "O único método contraceptivo que oferece proteção contra a maioria das ISTs é o preservativo (feminino ou masculino).", answer: "VERDADEIRO", theme: "Contracepção", isRisk: false, explanation: "Sim, oferece dupla proteção: contra a gravidez e contra a maioria das ISTs." },
+        { question: "Consentimento Contínuo significa que o consentimento deve ser dado e pode ser retirado a qualquer momento da atividade sexual.", answer: "VERDADEIRO", theme: "Consentimento", isRisk: false, explanation: "O consentimento anterior não garante o atual. Ele deve ser claro, entusiástico e contínuo." },
+        { question: "Orientação Sexual é a atração emocional por outras pessoas, e Identidade de Gênero é o sentido interno de ser homem, mulher, ambos ou nenhum.", answer: "VERDADEIRO", theme: "Orientação Sexual", isRisk: false, explanation: "São conceitos distintos. Orientação é por quem você sente atração; Gênero é quem você é." },
+        { question: "Bissexual sente atração por mais de um gênero, e Assexual tem falta de atração sexual.", answer: "VERDADEIRO", theme: "Orientação Sexual", isRisk: false, explanation: "Estas são as definições básicas dessas orientações sexuais." },
+        { question: "Na hora de tirar a camisinha masculina, é crucial segurar a borda na base do pênis antes de retirá-lo.", answer: "VERDADEIRO", theme: "Uso Correto", isRisk: false, explanation: "Isso garante que o sêmen fique preso e não vaze, especialmente se o pênis começar a amolecer." },
+        { question: "NUNCA se deve usar camisinha feminina junto com a camisinha masculina.", answer: "VERDADEIRO", theme: "Uso Correto", isRisk: false, explanation: "O atrito entre os dois materiais pode rasgar ambas as camisinhas. Escolha um ou outro." },
+        { question: "Na hora de tirar o preservativo feminino, você deve torcer o anel externo para 'fechar' a bolsa e prender o sêmen.", answer: "VERDADEIRO", theme: "Uso Correto", isRisk: false, explanation: "Torcer o anel externo evita que o sêmen escorra. Depois, descarte no lixo." },
+        { question: "Comunicação aberta e consentimento são a base de qualquer relação sexual saudável e respeitosa.", answer: "VERDADEIRO", theme: "Curiosidade", isRisk: false, explanation: "O consentimento deve ser claro, entusiástico e garantir que ambos se sintam seguros e confortáveis." }
+    ];
+
+    // --- Variáveis de Estado do Jogo ---
+    let currentQuestionIndex = 0;
+    let score = 0;
+    let gameQuestions = [];
+
+    // --- Funções de Lógica ---
+
+    /**
+     * Embaralha um array (algoritmo Fisher-Yates).
+     */
+    function shuffle(array) {
+        for (let i = array.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [array[i], array[j]] = [array[j], array[i]];
+        }
+    }
+
+    // Inicializa o jogo
+    function initGame() {
+        gameQuestions = [...allQuestions];
+        shuffle(gameQuestions); // Embaralha a ordem das perguntas
+        currentQuestionIndex = 0;
+        score = 0;
+        updateDisplay();
+        showQuestion();
+    }
+
+    function updateDisplay() {
+        scoreDisplay.textContent = `🪙 ${score} Moedas`;
+        questionCounter.textContent = `Questão: ${currentQuestionIndex + 1}/${gameQuestions.length}`;
+    }
+
+    function showQuestion() {
+        if (currentQuestionIndex >= gameQuestions.length) {
+            endGame();
+            return;
+        }
+        
+        const question = gameQuestions[currentQuestionIndex];
+        
+        questionText.textContent = question.question;
+        themeText.textContent = 'TEMA: ' + question.theme.split('/')[question.theme.split('/').length - 1]; // Pega o último tema (ex: Preservativo)
+        
+        // Imagem Padrão (Dúvida)
+        questionImage.src = MEDIA.QUESTION;
+
+        // Limpa e esconde o feedback
+        feedbackBox.classList.add('hidden');
+        feedbackBox.classList.remove('correct-style', 'wrong-style');
+
+        // Mostra indicador de risco
+        if (question.isRisk) {
+            riskIndicator.classList.remove('hidden');
+            questionBox.classList.add('risk-question');
+        } else {
+            riskIndicator.classList.add('hidden');
+            questionBox.classList.remove('risk-question');
+        }
+        
+        // Reset buttons
+        choiceButtons.forEach(btn => {
+            btn.classList.remove('correct', 'incorrect');
+            btn.disabled = false;
+            btn.style.opacity = '1';
+        });
+        
+        updateDisplay();
+    }
+
+    function handleAnswer(selectedAnswer) {
+        const question = gameQuestions[currentQuestionIndex];
+        const isCorrect = selectedAnswer === question.answer;
+        
+        // Desabilita e colore os botões
+        choiceButtons.forEach(btn => {
+            btn.disabled = true;
+            btn.style.opacity = '0.5';
+            if (btn.dataset.answer === question.answer) {
+                btn.classList.add('correct');
+            } else if (btn.dataset.answer === selectedAnswer && !isCorrect) {
+                btn.classList.add('incorrect');
+                btn.style.opacity = '1';
+            }
+        });
+        
+        // Mostra feedback
+        feedbackBox.classList.remove('hidden');
+        explanationText.textContent = question.explanation;
+        
+        if (isCorrect) {
+            const points = question.isRisk ? 20 : 10;
+            score += points;
+            
+            feedbackBox.classList.add('correct-style');
+            questionImage.src = question.isRisk ? MEDIA.CORRECT : MEDIA.IDEA; // Acerto de risco = YES, Acerto normal = IDEA
+            
+            feedbackText.textContent = question.isRisk ? 
+                `🎉 CORRETO! Pergunta de Risco! Você ganhou ${points} Moedas!` : 
+                `✅ CORRETO! Você ganhou ${points} Moedas!`;
+            
+            nextButton.textContent = "Próxima Pergunta";
+            nextButton.onclick = nextQuestion;
+
+        } else {
+            feedbackBox.classList.add('wrong-style');
+            questionImage.src = MEDIA.WRONG; // Erro = NO!
+            
+            if (question.isRisk) {
+                // Penalidade BOMBA!
+                feedbackText.textContent = "💥 BOMBA! INCORRETO na Pergunta de Risco. Você perdeu tudo!";
+                nextButton.textContent = "Recomeçar Jogo";
+                nextButton.onclick = restartGame; // Volta para a tela inicial
+            } else {
+                // Erro normal
+                feedbackText.textContent = "❌ INCORRETO! A resposta correta é " + question.answer + ".";
+                nextButton.textContent = "Próxima Pergunta";
+                nextButton.onclick = nextQuestion;
+            }
+        }
+        
+        updateDisplay();
+    }
+
+    function nextQuestion() {
+        // Se o jogo foi reiniciado (BOMBA), esta função não é chamada.
+        currentQuestionIndex++;
+        showQuestion();
+    }
+
+    function endGame() {
+        gameScreen.classList.add('hidden');
+        endScreen.classList.remove('hidden');
+        document.getElementById('end-image-boy').src = MEDIA.END_SCREEN;
+        finalScore.textContent = `Sua pontuação final foi: ${score} Moedas`;
+    }
+
+    function startGame() {
+        // Pausa e reseta o vídeo ao sair da tela inicial
+        introVideo.pause();
+        introVideo.currentTime = 0;
+        
+        startScreen.classList.add('hidden');
+        gameScreen.classList.remove('hidden');
+        initGame();
+    }
+
+    function restartGame() {
+        // Reseta para a tela inicial
+        endScreen.classList.add('hidden');
+        gameScreen.classList.add('hidden');
+        startScreen.classList.remove('hidden');
+        
+        // Reseta o vídeo para o início e tenta dar play (mutado)
+        introVideo.load();
+        introVideo.play().catch(e => console.log("Erro ao tentar autoplay do vídeo, pode precisar de interação do usuário."));
+    }
+
+    // --- Event Listeners ---
+    startButton.addEventListener('click', startGame);
+    restartButton.addEventListener('click', restartGame);
+
+    choiceButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+            handleAnswer(btn.dataset.answer);
+        });
+    });
+
+    // Inicializa o estado do vídeo e das imagens ao carregar a página
+    window.onload = () => {
+        // Tenta iniciar o vídeo mutado na tela inicial
+        introVideo.play().catch(e => console.log("Autoplay do vídeo falhou, aguardando clique do usuário."));
+    };
+  </script>
+ </body>
+</html>
